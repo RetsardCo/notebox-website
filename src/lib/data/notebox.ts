@@ -20,17 +20,6 @@ export interface PaletteMeta {
 
 export const PALETTES: PaletteMeta[] = [
   {
-    id: 'lavender',
-    name: 'Lavender',
-    type: 'light',
-    description: 'A soft, creative lilac theme that stays easy on the eyes.',
-    dots: ['#281438', '#8a4ef5', '#82659e', '#ece4f4', '#ffffff'],
-    accent: '#8A4EF5',
-    bg: '#FBF7FE',
-    text: '#1E1233',
-    screenshot: '/images/screenshots/theme-lavender.png',
-  },
-  {
     id: 'warm-paper',
     name: 'Warm Paper',
     type: 'light',
@@ -40,6 +29,17 @@ export const PALETTES: PaletteMeta[] = [
     bg: '#FBF8F2',
     text: '#2C221E',
     screenshot: '/images/screenshots/theme-warm-paper.png',
+  },
+  {
+    id: 'lavender',
+    name: 'Lavender',
+    type: 'light',
+    description: 'A soft, creative lilac theme that stays easy on the eyes.',
+    dots: ['#281438', '#8a4ef5', '#82659e', '#ece4f4', '#ffffff'],
+    accent: '#8A4EF5',
+    bg: '#FBF7FE',
+    text: '#1E1233',
+    screenshot: '/images/screenshots/theme-lavender.png',
   },
   {
     id: 'ocean',

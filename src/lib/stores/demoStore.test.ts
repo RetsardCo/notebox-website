@@ -40,6 +40,14 @@ describe('DemoSandboxStore', () => {
     expect(store.counts.trash).toBe(0);
   });
 
+  it('defaults to warm-paper theme and restores warm-paper on reset', () => {
+    expect(store.theme).toBe('warm-paper');
+    store.setTheme('midnight');
+    expect(store.theme).toBe('midnight');
+    store.resetDemoVault();
+    expect(store.theme).toBe('warm-paper');
+  });
+
   it('locks and unlocks encrypted notes with the demo passphrase', () => {
     store.openNote('encrypted-spec');
     expect(store.isActiveLocked).toBe(true);

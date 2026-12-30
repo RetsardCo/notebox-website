@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import {
     Check,
     CircleCheck,
@@ -8,7 +7,6 @@
     FileText,
     Folder,
     Hash,
-    Heading1,
     Heading2,
     Heading3,
     Italic,
@@ -39,17 +37,13 @@
   let searchInputEl = $state<HTMLInputElement | null>(null);
   let editorTextareaEl = $state<HTMLTextAreaElement | null>(null);
   let findInputEl = $state<HTMLInputElement | null>(null);
+  let accentOpen = $state(false);
   let accentInputText = $state('');
   let unlockPasscode = $state('');
   let unlockError = $state('');
   let cursorLine = $state(1);
   let cursorCol = $state(1);
   let replaceFeedback = $state('');
-
-  onMount(() => {
-    demoStore.hydrate();
-    accentInputText = demoStore.customAccent ?? '';
-  });
 
   $effect(() => {
     accentInputText = demoStore.customAccent ?? demoStore.accentDiagnostics.activeAccent;
@@ -86,7 +80,7 @@
       unlockPasscode = '';
       unlockError = '';
     } else {
-      unlockError = 'Incorrect passphrase. Hint: use "notebox" for this demo note.';
+      unlockError = 'Incorrect passphrase. Use "notebox" for this demo note.';
     }
   }
 
@@ -162,47 +156,38 @@
 <section
   id="sandbox"
   aria-labelledby="sandbox-heading"
-  class="mx-auto max-w-6xl px-4 pb-20 sm:px-6"
+  class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24"
 >
-  <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-    <div>
-      <p class="font-mono text-xs font-semibold tracking-wider uppercase text-[var(--brand-text)]">
-        Live Browser Workspace
-      </p>
-      <h2
-        id="sandbox-heading"
-        class="mt-1.5 text-2xl font-bold tracking-tight text-[var(--ink-1)] sm:text-3xl"
-      >
-        Try Notebox right here — switch themes, edit Markdown, unlock AES-256 notes
-      </h2>
-    </div>
-
-    <button
-      type="button"
-      onclick={() => demoStore.resetDemoVault()}
-      class="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[var(--hairline)] bg-[var(--page-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-2)] transition-colors hover:bg-[var(--page-surface-alt)] hover:text-[var(--ink-1)] lg:self-auto"
+  <div class="mx-auto max-w-2xl text-center">
+    <h2
+      id="sandbox-heading"
+      class="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-1)] sm:text-4xl"
     >
-      <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
-      <span>Reset Demo Vault</span>
-    </button>
+      Designed to think in.
+    </h2>
+    <p class="mt-3 text-[17px] leading-[1.5] text-[var(--ink-2)]">
+      Explore the three-island workspace directly in your browser. Switch themes, edit Markdown, or unlock the encrypted note with <code class="font-mono text-sm text-[var(--ink-1)]">notebox</code>.
+    </p>
   </div>
 
-  <!-- Interactive Theme & WCAG Accent Control Bar -->
-  <div
-    class="mb-4 flex flex-col gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--page-surface)] p-3.5 shadow-[var(--shadow-card)] xl:flex-row xl:items-center xl:justify-between"
-  >
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Notebox themes">
+  <!-- Minimal Control Strip -->
+  <div class="mt-8 mb-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+    <div
+      class="grid grid-cols-3 gap-1 rounded-2xl bg-[var(--page-surface-alt)] p-1.5 sm:inline-flex sm:flex-nowrap sm:items-center sm:rounded-full sm:p-1"
+      role="group"
+      aria-label="Notebox workspace theme"
+    >
       {#each PALETTES as palette}
         <button
           type="button"
           onclick={() => demoStore.setTheme(palette.id)}
           aria-pressed={demoStore.theme === palette.id}
-          class="inline-flex min-h-[40px] items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-all {demoStore.theme === palette.id
-            ? 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand-text)]'
-            : 'border-[var(--hairline)] bg-[var(--page-surface-alt)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'}"
+          class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-all focus-visible:outline-offset-[-2px] sm:rounded-full sm:px-3 {demoStore.theme === palette.id
+            ? 'bg-[var(--page-surface)] text-[var(--ink-1)] shadow-sm'
+            : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'}"
         >
           <span
-            class="h-3 w-3 rounded-full border border-black/15"
+            class="h-2.5 w-2.5 rounded-full border border-black/15"
             style="background-color: {palette.accent};"
             aria-hidden="true"
           ></span>
@@ -211,34 +196,52 @@
       {/each}
     </div>
 
-    <div class="flex flex-wrap items-center gap-2.5 border-t border-[var(--hairline-subtle)] pt-2.5 xl:border-t-0 xl:pt-0">
-      <div class="flex items-center gap-1.5">
-        <Palette class="h-3.5 w-3.5 text-[var(--ink-3)]" aria-hidden="true" />
-        <span class="text-xs font-medium text-[var(--ink-2)]">Accent:</span>
-      </div>
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        onclick={() => (accentOpen = !accentOpen)}
+        aria-expanded={accentOpen}
+        class="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[var(--page-surface-alt)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-1)] transition-colors hover:opacity-85"
+      >
+        <Palette class="h-3.5 w-3.5 text-[var(--brand-text)]" aria-hidden="true" />
+        <span>Custom Accent</span>
+      </button>
 
-      <div class="flex items-center gap-1">
+      <button
+        type="button"
+        onclick={() => demoStore.resetDemoVault()}
+        class="inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[var(--ink-2)] transition-colors hover:text-[var(--ink-1)]"
+      >
+        <RotateCcw class="h-3.5 w-3.5" aria-hidden="true" />
+        <span>Reset</span>
+      </button>
+    </div>
+  </div>
+
+  {#if accentOpen}
+    <div
+      class="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--page-surface-alt)] px-4 py-3"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-medium text-[var(--ink-2)]">Presets:</span>
         {#each ACCENT_PRESETS.slice(0, 6) as preset}
           <button
             type="button"
             onclick={() => demoStore.setCustomAccent(preset)}
             aria-label="Apply custom accent {preset}"
-            class="h-7 w-7 rounded-lg border transition-transform hover:scale-105 {demoStore.customAccent === preset
-              ? 'ring-2 ring-[var(--brand)] ring-offset-1'
+            class="h-7 w-7 rounded-full border transition-transform hover:scale-105 {demoStore.customAccent === preset
+              ? 'ring-2 ring-[var(--brand)] ring-offset-2'
               : 'border-black/15'}"
             style="background-color: {preset};"
           ></button>
         {/each}
-      </div>
-
-      <div class="flex items-center gap-1.5">
         <label class="sr-only" for="sandbox-accent-picker">Custom accent color picker</label>
         <input
           id="sandbox-accent-picker"
           type="color"
           value={demoStore.accentDiagnostics.activeAccent}
           oninput={(e) => demoStore.setCustomAccent((e.currentTarget as HTMLInputElement).value)}
-          class="h-8 w-8 cursor-pointer rounded-lg border border-[var(--hairline)] bg-transparent p-0.5"
+          class="ml-1 h-7 w-7 cursor-pointer rounded-full border border-[var(--hairline)] bg-transparent p-0"
         />
         <label class="sr-only" for="sandbox-accent-hex">Custom accent hex value</label>
         <input
@@ -247,33 +250,32 @@
           bind:value={accentInputText}
           onblur={handleAccentTextCommit}
           onkeydown={(e) => e.key === 'Enter' && handleAccentTextCommit()}
-          class="h-8 w-20 rounded-lg border border-[var(--hairline)] bg-[var(--page-surface-alt)] px-2 font-mono text-xs text-[var(--ink-1)]"
+          class="h-8 w-20 rounded-lg border border-[var(--hairline)] bg-[var(--page-surface)] px-2 font-mono text-xs text-[var(--ink-1)]"
           maxlength={7}
         />
         {#if demoStore.customAccent}
           <button
             type="button"
             onclick={() => demoStore.setCustomAccent(null)}
-            class="rounded-lg px-2 py-1 text-xs font-medium text-[var(--ink-2)] hover:bg-[var(--page-surface-alt)]"
+            class="text-xs font-medium text-[var(--brand-text)] hover:underline"
           >
-            Default
+            Restore default
           </button>
         {/if}
       </div>
 
       <div
-        class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--success-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--success-text)]"
-        title="WCAG contrast ratio calculated by Notebox's real customColors contrast engine"
+        class="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-3 py-1 font-mono text-[11px] font-medium text-[var(--success-text)]"
       >
         <CircleCheck class="h-3.5 w-3.5" aria-hidden="true" />
         <span>
-          Text {demoStore.accentDiagnostics.resolvedAccentTextRatio}:1 · Btn {demoStore.accentDiagnostics.buttonRatio}:1
+          Contrast Text {demoStore.accentDiagnostics.resolvedAccentTextRatio}:1 · Button {demoStore.accentDiagnostics.buttonRatio}:1
         </span>
       </div>
     </div>
-  </div>
+  {/if}
 
-  <!-- Three-Island Authentic Notebox Window -->
+  <!-- Authentic Three-Island Notebox Window -->
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div
     role="region"
@@ -283,9 +285,9 @@
     style={sandboxInlineStyle}
     class="overflow-hidden rounded-[20px] border border-[var(--nb-border)] bg-[var(--nb-canvas)] text-[var(--nb-text-1)] shadow-[var(--shadow-frame)] transition-colors duration-300"
   >
-    <!-- Authentic 38px Title Bar -->
+    <!-- Window Title Bar -->
     <div
-      class="flex h-[42px] items-center justify-between border-b border-[var(--nb-border-subtle)] bg-[var(--nb-titlebar)] px-3.5"
+      class="flex h-[40px] items-center justify-between border-b border-[var(--nb-border-subtle)] bg-[var(--nb-titlebar)] px-3.5"
     >
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-1.5" aria-hidden="true">
@@ -306,28 +308,18 @@
       </div>
 
       <div class="flex min-w-0 items-center gap-2 text-xs font-medium text-[var(--nb-text-2)]">
-        <img
-          src="/images/notebox-icon.png"
-          alt=""
-          width="16"
-          height="16"
-          class="h-4 w-4 rounded-sm"
-        />
+        <img src="/images/notebox-icon.png" alt="" width="15" height="15" class="h-3.5 w-3.5 rounded-sm" />
         <span class="truncate">
           {demoStore.activeNote ? `${demoStore.activeNote.title} — Notebox` : 'Notebox'}
         </span>
       </div>
 
-      <div class="flex items-center gap-1.5">
-        <span
-          class="hidden rounded-md bg-[var(--nb-accent-light)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nb-accent-text)] sm:inline-flex"
-        >
-          {PALETTES.find((p) => p.id === demoStore.theme)?.name}
-        </span>
-      </div>
+      <span class="hidden text-[11px] font-medium text-[var(--nb-text-3)] sm:inline">
+        {PALETTES.find((p) => p.id === demoStore.theme)?.name}
+      </span>
     </div>
 
-    <!-- Responsive Narrow Segmented Switcher (< 900px / lg) -->
+    <!-- Narrow Segmented Switcher (< lg) -->
     <div
       class="grid grid-cols-3 gap-1.5 border-b border-[var(--nb-border-subtle)] bg-[var(--nb-titlebar)] p-2 lg:hidden"
       role="tablist"
@@ -368,13 +360,13 @@
       </button>
     </div>
 
-    <!-- Three-Island Workspace Container (10px gutters, 16px radii) -->
-    <div class="flex min-h-[560px] flex-col gap-[10px] p-[10px] lg:h-[600px] lg:flex-row">
-      <!-- ISLAND 1: Sidebar -->
+    <!-- Three Islands -->
+    <div class="flex min-h-[540px] flex-col gap-[10px] p-[10px] lg:h-[580px] lg:flex-row">
+      <!-- Island 1: Sidebar -->
       {#if !demoStore.sidebarCollapsed}
         <aside
           aria-label="Vault navigation"
-          class="flex w-full shrink-0 flex-col rounded-[16px] border border-[var(--nb-border)] bg-[var(--nb-sidebar)] p-3 lg:w-[228px] {demoStore.mobilePane === 'sidebar'
+          class="flex w-full shrink-0 flex-col rounded-[16px] border border-[var(--nb-border)] bg-[var(--nb-sidebar)] p-3 lg:w-[216px] {demoStore.mobilePane === 'sidebar'
             ? 'flex'
             : 'hidden lg:flex'}"
         >
@@ -389,14 +381,14 @@
               bind:this={searchInputEl}
               type="search"
               bind:value={demoStore.searchQuery}
-              placeholder="Search notes... (Ctrl+K)"
-              class="h-9 w-full rounded-[10px] border border-[var(--nb-border)] bg-[var(--nb-input)] pr-2.5 pl-8 text-xs text-[var(--nb-text-1)] placeholder:text-[var(--nb-text-3)] focus:border-[var(--nb-accent)] focus:outline-none"
+              placeholder="Search (Ctrl+K)"
+              class="h-8 w-full rounded-[10px] border border-[var(--nb-border)] bg-[var(--nb-input)] pr-2.5 pl-8 text-xs text-[var(--nb-text-1)] placeholder:text-[var(--nb-text-3)] focus:border-[var(--nb-accent)] focus:outline-none"
             />
           </div>
 
           <div class="mt-4 flex-1 space-y-4 overflow-y-auto pr-0.5">
             <div>
-              <p class="px-2 text-[10px] font-bold tracking-[0.08em] uppercase text-[var(--nb-text-3)]">
+              <p class="px-2 text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--nb-text-3)]">
                 Quick Access
               </p>
               <div class="mt-1 space-y-0.5">
@@ -409,7 +401,7 @@
                   <button
                     type="button"
                     onclick={() => demoStore.selectSmartView(view.id)}
-                    class="flex min-h-[36px] w-full items-center justify-between rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-colors {demoStore.activeSmartView === view.id &&
+                    class="flex min-h-[34px] w-full items-center justify-between rounded-[10px] px-2.5 py-1 text-xs font-medium transition-colors {demoStore.activeSmartView === view.id &&
                     !demoStore.activeFolderId &&
                     !demoStore.activeTag
                       ? 'bg-[var(--nb-sidebar-active)] font-semibold text-[var(--nb-accent-text)]'
@@ -434,7 +426,7 @@
             </div>
 
             <div>
-              <p class="px-2 text-[10px] font-bold tracking-[0.08em] uppercase text-[var(--nb-text-3)]">
+              <p class="px-2 text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--nb-text-3)]">
                 Folders
               </p>
               <div class="mt-1 space-y-0.5">
@@ -442,7 +434,7 @@
                   <button
                     type="button"
                     onclick={() => demoStore.selectFolder(folder.id)}
-                    class="flex min-h-[36px] w-full items-center gap-2 rounded-[10px] px-2.5 py-1.5 text-xs font-medium transition-colors {demoStore.activeFolderId === folder.id
+                    class="flex min-h-[34px] w-full items-center gap-2 rounded-[10px] px-2.5 py-1 text-xs font-medium transition-colors {demoStore.activeFolderId === folder.id
                       ? 'bg-[var(--nb-sidebar-active)] font-semibold text-[var(--nb-accent-text)]'
                       : 'text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)]'}"
                   >
@@ -454,15 +446,15 @@
             </div>
 
             <div>
-              <p class="px-2 text-[10px] font-bold tracking-[0.08em] uppercase text-[var(--nb-text-3)]">
+              <p class="px-2 text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--nb-text-3)]">
                 Tags
               </p>
-              <div class="mt-1.5 flex flex-wrap gap-1.5 px-1">
+              <div class="mt-1.5 flex flex-wrap gap-1 px-1">
                 {#each demoStore.allTags as tag}
                   <button
                     type="button"
                     onclick={() => demoStore.selectTag(tag.name)}
-                    class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium transition-colors {demoStore.activeTag === tag.name
+                    class="inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium transition-colors {demoStore.activeTag === tag.name
                       ? 'bg-[var(--nb-accent)] text-[var(--nb-accent-contrast)]'
                       : 'bg-[var(--nb-sidebar-hover)] text-[var(--nb-text-2)] hover:text-[var(--nb-text-1)]'}"
                   >
@@ -476,18 +468,16 @@
         </aside>
       {/if}
 
-      <!-- ISLAND 2: Note List -->
+      <!-- Island 2: Note List -->
       <section
         aria-label="Notes list"
-        class="flex w-full shrink-0 flex-col rounded-[16px] border border-[var(--nb-border)] bg-[var(--nb-notelist)] p-3 lg:w-[264px] {demoStore.mobilePane === 'notes'
+        class="flex w-full shrink-0 flex-col rounded-[16px] border border-[var(--nb-border)] bg-[var(--nb-notelist)] p-3 lg:w-[248px] {demoStore.mobilePane === 'notes'
           ? 'flex'
           : 'hidden lg:flex'}"
       >
         <div class="flex items-center justify-between gap-2 pb-2.5">
           <div>
-            <h3 class="text-xs font-bold tracking-wide uppercase text-[var(--nb-text-1)]">
-              {activeViewLabel}
-            </h3>
+            <h3 class="text-xs font-semibold text-[var(--nb-text-1)]">{activeViewLabel}</h3>
             <p class="text-[11px] text-[var(--nb-text-3)]">
               {demoStore.filteredNotes.length} {demoStore.filteredNotes.length === 1 ? 'note' : 'notes'}
             </p>
@@ -497,18 +487,17 @@
               type="button"
               onclick={() => (demoStore.sortBy = demoStore.sortBy === 'updated' ? 'title' : 'updated')}
               class="rounded-lg border border-[var(--nb-border)] bg-[var(--nb-card)] px-2 py-1 text-[11px] font-medium text-[var(--nb-text-2)] hover:text-[var(--nb-text-1)]"
-              title="Change sort order"
             >
               {demoStore.sortBy === 'updated' ? 'Recent' : 'A–Z'}
             </button>
             <button
               type="button"
               onclick={() => demoStore.createNote(false)}
-              class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--nb-accent)] text-[var(--nb-accent-contrast)] transition-opacity hover:opacity-90"
+              class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--nb-accent)] text-[var(--nb-accent-contrast)] transition-opacity hover:opacity-90"
               title="Create new note (Ctrl+N)"
               aria-label="Create new note"
             >
-              <Plus class="h-4 w-4" aria-hidden="true" />
+              <Plus class="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -535,47 +524,37 @@
                   ? 'border-[var(--nb-border-card-active)] bg-[var(--nb-card-active)]'
                   : 'border-[var(--nb-border-subtle)] bg-[var(--nb-card)] hover:bg-[var(--nb-card-hover)]'}"
               >
-                <div class="flex items-start justify-between gap-2">
-                  <button
-                    type="button"
-                    onclick={() => demoStore.openNote(note.id)}
-                    class="min-w-0 flex-1 text-left"
-                  >
-                    <div class="flex items-center gap-1.5">
-                      {#if note.locked}
-                        <Lock class="h-3 w-3 shrink-0 text-[var(--nb-accent-text)]" aria-hidden="true" />
-                      {/if}
-                      {#if note.pinned}
-                        <Pin class="h-3 w-3 shrink-0 text-[var(--nb-accent-text)]" aria-hidden="true" />
-                      {/if}
-                      <span class="truncate text-[13px] font-semibold text-[var(--nb-text-1)]">
-                        {note.title}
-                      </span>
-                    </div>
-                    <p class="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-[var(--nb-text-2)]">
-                      {note.locked && !demoStore.unlockedIds.includes(note.id)
-                        ? 'AES-256-GCM encrypted payload — click to unlock'
-                        : stripMarkdownPreview(note.content)}
-                    </p>
-                  </button>
-                </div>
-
-                <div class="mt-2 flex items-center justify-between gap-2 text-[10.5px] text-[var(--nb-text-3)]">
+                <button
+                  type="button"
+                  onclick={() => demoStore.openNote(note.id)}
+                  class="w-full text-left"
+                >
                   <div class="flex items-center gap-1.5">
-                    <span>{note.updatedAt}</span>
-                    <span>·</span>
-                    <span class="rounded bg-[var(--nb-sidebar)] px-1.5 py-0.5 text-[10px] font-medium">
-                      {note.folderName}
+                    {#if note.locked}
+                      <Lock class="h-3 w-3 shrink-0 text-[var(--nb-accent-text)]" aria-hidden="true" />
+                    {/if}
+                    {#if note.pinned}
+                      <Pin class="h-3 w-3 shrink-0 text-[var(--nb-accent-text)]" aria-hidden="true" />
+                    {/if}
+                    <span class="truncate text-[13px] font-semibold text-[var(--nb-text-1)]">
+                      {note.title}
                     </span>
                   </div>
+                  <p class="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-[var(--nb-text-2)]">
+                    {note.locked && !demoStore.unlockedIds.includes(note.id)
+                      ? 'AES-256-GCM encrypted payload — click to unlock'
+                      : stripMarkdownPreview(note.content)}
+                  </p>
+                </button>
 
+                <div class="mt-2 flex items-center justify-between gap-2 text-[10.5px] text-[var(--nb-text-3)]">
+                  <span>{note.updatedAt} · {note.folderName}</span>
                   <div class="flex items-center gap-1">
                     {#if note.isTrash}
                       <button
                         type="button"
                         onclick={() => demoStore.restoreFromTrash(note.id)}
                         class="rounded p-1 text-[var(--nb-accent-text)] hover:bg-[var(--nb-accent-light)]"
-                        title="Restore note"
                         aria-label="Restore {note.title}"
                       >
                         <Undo2 class="h-3 w-3" aria-hidden="true" />
@@ -587,7 +566,6 @@
                         class="rounded p-1 hover:bg-[var(--nb-sidebar-hover)] {note.pinned
                           ? 'text-[var(--nb-accent-text)]'
                           : 'opacity-70 hover:opacity-100'}"
-                        title={note.pinned ? 'Unpin note' : 'Pin note'}
                         aria-label={note.pinned ? `Unpin ${note.title}` : `Pin ${note.title}`}
                       >
                         <Pin class="h-3 w-3" aria-hidden="true" />
@@ -596,7 +574,6 @@
                         type="button"
                         onclick={() => demoStore.moveToTrash(note.id)}
                         class="rounded p-1 opacity-70 hover:bg-[var(--nb-sidebar-hover)] hover:opacity-100"
-                        title="Move to trash"
                         aria-label="Move {note.title} to trash"
                       >
                         <Trash class="h-3 w-3" aria-hidden="true" />
@@ -610,13 +587,12 @@
         </div>
       </section>
 
-      <!-- ISLAND 3: Multi-Tab Editor -->
+      <!-- Island 3: Editor -->
       <div
         class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-[16px] border border-[var(--nb-border)] bg-[var(--nb-editor)] {demoStore.mobilePane === 'editor'
           ? 'flex'
           : 'hidden lg:flex'}"
       >
-        <!-- Tab Bar -->
         <div
           class="flex h-10 items-center gap-1 overflow-x-auto border-b border-[var(--nb-border-subtle)] bg-[var(--nb-tabbar)] px-2 [scrollbar-width:thin]"
           role="tablist"
@@ -624,7 +600,7 @@
         >
           {#each demoStore.openTabs as tab (tab.id)}
             <div
-              class="flex h-8 max-w-[190px] shrink-0 items-center gap-1.5 rounded-[10px] border px-2.5 text-xs transition-colors {demoStore.activeNoteId === tab.id
+              class="flex h-8 max-w-[180px] shrink-0 items-center gap-1.5 rounded-[10px] border px-2.5 text-xs transition-colors {demoStore.activeNoteId === tab.id
                 ? 'border-[var(--nb-border-tab-active)] bg-[var(--nb-tab-active)] font-semibold text-[var(--nb-text-1)]'
                 : 'border-transparent text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)]'}"
             >
@@ -662,7 +638,6 @@
           </button>
         </div>
 
-        <!-- Formatting Toolbar -->
         {#if demoStore.activeNote && !demoStore.isActiveLocked}
           <div
             class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nb-border-subtle)] bg-[var(--nb-toolbar)] px-3 py-1.5"
@@ -699,7 +674,6 @@
                 type="button"
                 onclick={() => insertSnippet('## Section Heading\n')}
                 class="rounded-md p-1.5 text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)] hover:text-[var(--nb-text-1)]"
-                title="Insert Heading 2"
                 aria-label="Insert Heading 2"
               >
                 <Heading2 class="h-3.5 w-3.5" aria-hidden="true" />
@@ -708,7 +682,6 @@
                 type="button"
                 onclick={() => insertSnippet('### Subheading\n')}
                 class="rounded-md p-1.5 text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)] hover:text-[var(--nb-text-1)]"
-                title="Insert Heading 3"
                 aria-label="Insert Heading 3"
               >
                 <Heading3 class="h-3.5 w-3.5" aria-hidden="true" />
@@ -717,7 +690,6 @@
                 type="button"
                 onclick={() => insertSnippet('**bold phrase**')}
                 class="rounded-md px-2 py-1 text-xs font-bold text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)] hover:text-[var(--nb-text-1)]"
-                title="Insert Bold"
                 aria-label="Insert Bold"
               >
                 B
@@ -726,7 +698,6 @@
                 type="button"
                 onclick={() => insertSnippet('*italic phrase*')}
                 class="rounded-md p-1.5 text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)] hover:text-[var(--nb-text-1)]"
-                title="Insert Italic"
                 aria-label="Insert Italic"
               >
                 <Italic class="h-3.5 w-3.5" aria-hidden="true" />
@@ -735,7 +706,6 @@
                 type="button"
                 onclick={() => insertSnippet('- [ ] New task item')}
                 class="rounded-md p-1.5 text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)] hover:text-[var(--nb-text-1)]"
-                title="Insert Checklist Item"
                 aria-label="Insert Checklist Item"
               >
                 <SquareCheck class="h-3.5 w-3.5" aria-hidden="true" />
@@ -744,7 +714,6 @@
                 type="button"
                 onclick={() => insertSnippet('| Column A | Column B |\n| --- | --- |\n| Local | Fast |')}
                 class="rounded-md p-1.5 text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)] hover:text-[var(--nb-text-1)]"
-                title="Insert Table"
                 aria-label="Insert Table"
               >
                 <Table class="h-3.5 w-3.5" aria-hidden="true" />
@@ -768,7 +737,6 @@
                 class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium {demoStore.findOpen
                   ? 'bg-[var(--nb-accent-light)] text-[var(--nb-accent-text)]'
                   : 'text-[var(--nb-text-2)] hover:bg-[var(--nb-sidebar-hover)]'}"
-                title="Find and Replace (Ctrl+F)"
               >
                 <Search class="h-3 w-3" aria-hidden="true" />
                 <span>Find</span>
@@ -777,7 +745,6 @@
           </div>
         {/if}
 
-        <!-- Collapsible Find & Replace Bar -->
         {#if demoStore.findOpen && demoStore.activeNote && !demoStore.isActiveLocked}
           <div
             class="flex flex-wrap items-center gap-2 border-b border-[var(--nb-border-subtle)] bg-[var(--nb-sidebar)] px-3 py-2"
@@ -822,15 +789,11 @@
           </div>
         {/if}
 
-        <!-- Main Editor Surface -->
         <div class="flex-1 overflow-y-auto p-5 sm:p-6">
           {#if !demoStore.activeNote}
             <div class="flex h-full flex-col items-center justify-center text-center">
               <FileText class="h-10 w-10 text-[var(--nb-text-3)]" aria-hidden="true" />
               <p class="mt-3 text-sm font-semibold text-[var(--nb-text-1)]">No active note tab</p>
-              <p class="mt-1 text-xs text-[var(--nb-text-2)]">
-                Select a note from the list or open a fresh scratchpad.
-              </p>
               <button
                 type="button"
                 onclick={() => demoStore.createNote(true)}
@@ -851,8 +814,7 @@
                 AES-256-GCM Encrypted Note
               </h4>
               <p class="mt-1.5 text-xs leading-relaxed text-[var(--nb-text-2)]">
-                Enter the passphrase to decrypt this note in memory. Demo passphrase:
-                <code class="rounded bg-[var(--nb-code-bg)] px-1.5 py-0.5 font-mono font-semibold text-[var(--nb-accent-text)]">notebox</code>
+                Enter passphrase <code class="rounded bg-[var(--nb-code-bg)] px-1.5 py-0.5 font-mono font-semibold text-[var(--nb-accent-text)]">notebox</code> to unlock this demo note.
               </p>
 
               <form onsubmit={handleUnlockSubmit} class="mt-4 flex w-full gap-2">
@@ -889,7 +851,7 @@
                     demoStore.activeNote.id,
                     (e.currentTarget as HTMLInputElement).value,
                   )}
-                class="w-full bg-transparent text-xl font-extrabold tracking-tight text-[var(--nb-text-1)] focus:outline-none sm:text-2xl"
+                class="w-full bg-transparent text-xl font-bold tracking-tight text-[var(--nb-text-1)] focus:outline-none sm:text-2xl"
               />
 
               <div class="mt-1.5 mb-5 flex flex-wrap items-center gap-2 text-xs text-[var(--nb-text-3)]">
@@ -933,7 +895,7 @@
                   onkeyup={updateCursorPos}
                   rows={14}
                   style="font-size: calc(0.875rem * {demoStore.zoomLevel} / 100);"
-                  class="min-h-[340px] w-full resize-none rounded-xl border border-[var(--nb-border-subtle)] bg-[var(--nb-input)] p-4 font-mono leading-relaxed text-[var(--nb-text-1)] focus:border-[var(--nb-accent)] focus:outline-none {demoStore.wordWrap
+                  class="min-h-[320px] w-full resize-none rounded-xl border border-[var(--nb-border-subtle)] bg-[var(--nb-input)] p-4 font-mono leading-relaxed text-[var(--nb-text-1)] focus:border-[var(--nb-accent)] focus:outline-none {demoStore.wordWrap
                     ? 'whitespace-pre-wrap'
                     : 'overflow-x-auto whitespace-pre'}"
                 ></textarea>
@@ -942,7 +904,6 @@
           {/if}
         </div>
 
-        <!-- Authentic Status Bar -->
         <div
           class="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--nb-border-subtle)] bg-[var(--nb-statusbar)] px-3.5 py-1.5 text-[11px] text-[var(--nb-text-2)]"
         >
@@ -952,8 +913,8 @@
               <span>{demoStore.saveStatus === 'saving' ? 'Saving…' : 'Saved'}</span>
             </span>
             <span>{demoStore.activeWordCount} words</span>
-            <span class="hidden sm:inline font-mono">
-              Ln {cursorLine}, Col {cursorCol} ({demoStore.activeLineCount} lines)
+            <span class="hidden font-mono sm:inline">
+              Ln {cursorLine}, Col {cursorCol}
             </span>
           </div>
 
@@ -1002,33 +963,33 @@
 
 <style>
   .nb-prose :global(h1) {
-    font-size: 1.5em;
-    font-weight: 800;
+    font-size: 1.45em;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    margin: 0.75em 0 0.45em;
+    margin: 0.7em 0 0.45em;
     color: var(--nb-text-1);
   }
   .nb-prose :global(h2) {
-    font-size: 1.25em;
+    font-size: 1.22em;
     font-weight: 700;
     letter-spacing: -0.015em;
-    margin: 1.1em 0 0.4em;
+    margin: 1em 0 0.4em;
     color: var(--nb-text-1);
   }
   .nb-prose :global(h3) {
-    font-size: 1.08em;
-    font-weight: 700;
+    font-size: 1.06em;
+    font-weight: 600;
     margin: 0.9em 0 0.35em;
     color: var(--nb-text-1);
   }
   .nb-prose :global(p) {
-    line-height: 1.68;
+    line-height: 1.65;
     margin: 0.65em 0;
     color: var(--nb-text-2);
   }
   .nb-prose :global(strong) {
     color: var(--nb-text-1);
-    font-weight: 700;
+    font-weight: 600;
   }
   .nb-prose :global(ul),
   .nb-prose :global(ol) {
@@ -1107,7 +1068,7 @@
   .nb-prose :global(th) {
     background-color: var(--nb-sidebar);
     color: var(--nb-text-1);
-    font-weight: 700;
+    font-weight: 600;
   }
   .nb-prose :global(.nb-inline-highlight) {
     background-color: var(--nb-accent-light);

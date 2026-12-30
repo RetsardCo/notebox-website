@@ -120,7 +120,7 @@ export class DemoSandboxStore {
   searchQuery = $state<string>('');
   sortBy = $state<SortOption>('updated');
 
-  theme = $state<ThemeId>('lavender');
+  theme = $state<ThemeId>('warm-paper');
   customAccent = $state<string | null>(null);
   wordWrap = $state<boolean>(true);
   zoomLevel = $state<number>(100);
@@ -245,6 +245,7 @@ export class DemoSandboxStore {
     const resolvedAccentTextRatio = contrastRatio(accentTextColor, base.bg);
 
     return {
+      isDarkTheme: base.isDark,
       activeAccent,
       buttonContrastText,
       buttonRatio: Number(buttonRatio.toFixed(2)),
@@ -271,31 +272,32 @@ export class DemoSandboxStore {
     this.hydrated = true;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as Partial<PersistedSandbox>;
-      if (Array.isArray(parsed.notes) && parsed.notes.length > 0) {
-        this.notes = parsed.notes;
-      }
-      if (Array.isArray(parsed.openTabIds)) {
-        const validIds = parsed.openTabIds.filter((id) =>
-          this.notes.some((n) => n.id === id),
-        );
-        this.openTabIds = validIds.length > 0 ? validIds : [this.notes[0].id];
-      }
-      if (typeof parsed.activeNoteId === 'string' && this.notes.some((n) => n.id === parsed.activeNoteId)) {
-        this.activeNoteId = parsed.activeNoteId;
-      }
-      if (parsed.theme && parsed.theme in THEME_BASES) {
-        this.theme = parsed.theme;
-      }
-      if (typeof parsed.customAccent === 'string') {
-        this.customAccent = parseHexColor(parsed.customAccent);
-      }
-      if (typeof parsed.wordWrap === 'boolean') {
-        this.wordWrap = parsed.wordWrap;
-      }
-      if (typeof parsed.zoomLevel === 'number') {
-        this.zoomLevel = clampZoom(parsed.zoomLevel);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<PersistedSandbox>;
+        if (Array.isArray(parsed.notes) && parsed.notes.length > 0) {
+          this.notes = parsed.notes;
+        }
+        if (Array.isArray(parsed.openTabIds)) {
+          const validIds = parsed.openTabIds.filter((id) =>
+            this.notes.some((n) => n.id === id),
+          );
+          this.openTabIds = validIds.length > 0 ? validIds : [this.notes[0].id];
+        }
+        if (typeof parsed.activeNoteId === 'string' && this.notes.some((n) => n.id === parsed.activeNoteId)) {
+          this.activeNoteId = parsed.activeNoteId;
+        }
+        if (parsed.theme && parsed.theme in THEME_BASES) {
+          this.theme = parsed.theme;
+        }
+        if (typeof parsed.customAccent === 'string') {
+          this.customAccent = parseHexColor(parsed.customAccent);
+        }
+        if (typeof parsed.wordWrap === 'boolean') {
+          this.wordWrap = parsed.wordWrap;
+        }
+        if (typeof parsed.zoomLevel === 'number') {
+          this.zoomLevel = clampZoom(parsed.zoomLevel);
+        }
       }
     } catch {
       // Ignore malformed storage and keep clean defaults
@@ -526,7 +528,7 @@ export class DemoSandboxStore {
     this.activeFolderId = null;
     this.activeTag = null;
     this.searchQuery = '';
-    this.theme = 'lavender';
+    this.theme = 'warm-paper';
     this.customAccent = null;
     this.wordWrap = true;
     this.zoomLevel = 100;

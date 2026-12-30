@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Keyboard, Search } from '@lucide/svelte';
+  import { Search } from '@lucide/svelte';
   import { KEYBOARD_SHORTCUTS } from '$lib/data/notebox';
 
   type CategoryFilter = 'All' | 'Workspace' | 'Editing' | 'Navigation';
@@ -21,21 +21,21 @@
   });
 </script>
 
-<section id="shortcuts" aria-labelledby="shortcuts-heading" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-    <div>
-      <p class="font-mono text-xs font-semibold tracking-wider uppercase text-[var(--brand-text)]">
-        Keyboard-First Flow
-      </p>
-      <h2 id="shortcuts-heading" class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--ink-1)] sm:text-4xl">
-        Every core action under your fingertips
+<section id="shortcuts" aria-labelledby="shortcuts-heading" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+    <div class="lg:max-w-md">
+      <h2 id="shortcuts-heading" class="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-1)] sm:text-4xl">
+        Built for the keyboard.
       </h2>
+      <p class="mt-2 text-[17px] text-[var(--ink-2)]">
+        Every navigation, editing, and export action maps cleanly to familiar shortcuts.
+      </p>
     </div>
 
-    <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+    <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center lg:shrink-0">
       <div class="relative">
         <Search
-          class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--ink-3)]"
+          class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-3)]"
           aria-hidden="true"
         />
         <label for="shortcut-filter" class="sr-only">Filter keyboard shortcuts</label>
@@ -43,20 +43,24 @@
           id="shortcut-filter"
           type="search"
           bind:value={query}
-          placeholder="Filter shortcuts..."
-          class="h-11 w-full rounded-xl border border-[var(--hairline)] bg-[var(--page-surface)] pr-3 pl-9 text-sm text-[var(--ink-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--brand)] focus:outline-none sm:w-56"
+          placeholder="Filter shortcuts"
+          class="h-10 w-full rounded-full bg-[var(--page-surface-alt)] pr-3.5 pl-9 text-xs text-[var(--ink-1)] placeholder:text-[var(--ink-3)] sm:w-44"
         />
       </div>
 
-      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter shortcut category">
+      <div
+        class="inline-flex max-w-full flex-nowrap items-center overflow-x-auto whitespace-nowrap rounded-full bg-[var(--page-surface-alt)] p-1"
+        role="group"
+        aria-label="Filter shortcut category"
+      >
         {#each CATEGORIES as cat}
           <button
             type="button"
             onclick={() => (category = cat)}
             aria-pressed={category === cat}
-            class="min-h-[44px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors {category === cat
-              ? 'border-[var(--brand)] bg-[var(--brand)] text-[var(--brand-on)]'
-              : 'border-[var(--hairline)] bg-[var(--page-surface)] text-[var(--ink-2)] hover:text-[var(--ink-1)]'}"
+            class="min-h-[34px] shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-all focus-visible:outline-offset-[-2px] {category === cat
+              ? 'bg-[var(--page-surface)] text-[var(--ink-1)] shadow-sm'
+              : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'}"
           >
             {cat}
           </button>
@@ -65,37 +69,37 @@
     </div>
   </div>
 
-  <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="mt-8 rounded-[24px] bg-[var(--page-surface-alt)] px-6 py-2 sm:px-8">
     {#if filteredShortcuts.length === 0}
-      <div
-        class="col-span-full rounded-2xl border border-dashed border-[var(--hairline)] bg-[var(--page-surface)] p-8 text-center"
-      >
-        <Keyboard class="mx-auto h-7 w-7 text-[var(--ink-3)]" aria-hidden="true" />
-        <p class="mt-2 text-sm font-medium text-[var(--ink-2)]">No shortcuts match "{query}".</p>
-      </div>
+      <p class="py-10 text-center text-sm text-[var(--ink-2)]">No shortcuts match "{query}".</p>
     {:else}
-      {#each filteredShortcuts as item}
-        <div
-          class="flex items-center justify-between gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--page-surface)] px-4 py-3.5 shadow-[var(--shadow-card)]"
-        >
-          <div class="min-w-0">
-            <p class="text-sm font-medium text-[var(--ink-1)]">{item.action}</p>
-            <p class="mt-0.5 text-[11px] font-medium text-[var(--ink-3)]">{item.category}</p>
+      <div class="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+        {#each filteredShortcuts as item, idx}
+          <div
+            class="flex items-center justify-between gap-4 py-3.5 {idx < filteredShortcuts.length - 1
+              ? 'border-b border-[var(--hairline-subtle)]'
+              : ''} {idx >= filteredShortcuts.length - 2 && filteredShortcuts.length % 2 === 0
+              ? 'md:border-b-0'
+              : ''} {idx === filteredShortcuts.length - 1 && filteredShortcuts.length % 2 === 1
+              ? 'md:border-b-0'
+              : ''}"
+          >
+            <span class="text-sm text-[var(--ink-1)]">{item.action}</span>
+            <div class="flex shrink-0 items-center gap-1">
+              {#each item.keys as key, i}
+                {#if i > 0}
+                  <span class="text-[11px] text-[var(--ink-3)]">+</span>
+                {/if}
+                <kbd
+                  class="rounded-md border border-[var(--hairline)] bg-[var(--page-surface)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-1)]"
+                >
+                  {key}
+                </kbd>
+              {/each}
+            </div>
           </div>
-          <div class="flex shrink-0 items-center gap-1">
-            {#each item.keys as key, i}
-              {#if i > 0}
-                <span class="text-[11px] text-[var(--ink-3)]">+</span>
-              {/if}
-              <kbd
-                class="rounded-lg border border-[var(--hairline)] bg-[var(--page-surface-alt)] px-2 py-1 font-mono text-[11px] font-semibold text-[var(--ink-1)]"
-              >
-                {key}
-              </kbd>
-            {/each}
-          </div>
-        </div>
-      {/each}
+        {/each}
+      </div>
     {/if}
   </div>
 </section>

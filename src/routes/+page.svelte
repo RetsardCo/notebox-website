@@ -4,6 +4,7 @@
   import FeatureBento from '$lib/components/FeatureBento.svelte';
   import HeroSection from '$lib/components/HeroSection.svelte';
   import InteractiveSandbox from '$lib/components/InteractiveSandbox.svelte';
+  import PerformanceCompare from '$lib/components/PerformanceCompare.svelte';
   import ShortcutsExplorer from '$lib/components/ShortcutsExplorer.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
@@ -16,6 +17,7 @@
   <HeroSection />
   <InteractiveSandbox />
   <FeatureBento />
+  <PerformanceCompare />
   <ThemeShowcase />
   <ArchitectureVault />
   <ShortcutsExplorer />

@@ -1,61 +1,172 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Code", Consolas, monospace;
 
-  /* Marketing Shell Tokens (Light default — WCAG >= 4.5:1 verified) */
-  --page-bg: #FAF8FD;
+  /* Default Tokens (Warm Paper — matches Notebox desktop default) */
+  --page-bg: #FBF8F3;
   --page-surface: #FFFFFF;
-  --page-surface-alt: #F3EEF9;
-  --page-elevated: #FFFFFF;
-  --ink-1: #1A102B;
-  --ink-2: #4A3D61;
-  --ink-3: #5E5174;
+  --page-surface-alt: #F3EDE3;
+  --ink-1: #1D1A17;
+  --ink-2: #574F47;
+  --ink-3: #685F56;
+  --brand: #9A5C1A;
+  --brand-hover: #834C13;
+  --brand-on: #FFFFFF;
+  --brand-text: #8A4F15;
+  --brand-soft: rgba(154, 92, 26, 0.10);
+  --hairline: rgba(29, 26, 23, 0.10);
+  --hairline-subtle: rgba(29, 26, 23, 0.06);
+  --glass-bg: rgba(251, 248, 243, 0.80);
+  --glass-solid: #FBF8F3;
+  --shadow-card: 0 2px 12px rgba(29, 26, 23, 0.04);
+  --shadow-frame: 0 28px 64px -18px rgba(29, 26, 23, 0.16);
+  --success-text: #15803D;
+  --success-soft: rgba(21, 128, 61, 0.10);
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Website Shell Themes — Driven by Selected Notebox Theme (WCAG >= 4.5:1)
+   ========================================================================== */
+
+:root[data-theme="warm-paper"] {
+  --page-bg: #FBF8F3;
+  --page-surface: #FFFFFF;
+  --page-surface-alt: #F3EDE3;
+  --ink-1: #1D1A17;
+  --ink-2: #574F47;
+  --ink-3: #685F56;
+  --brand: #9A5C1A;
+  --brand-hover: #834C13;
+  --brand-on: #FFFFFF;
+  --brand-text: #8A4F15;
+  --brand-soft: rgba(154, 92, 26, 0.10);
+  --hairline: rgba(29, 26, 23, 0.10);
+  --hairline-subtle: rgba(29, 26, 23, 0.06);
+  --glass-bg: rgba(251, 248, 243, 0.80);
+  --glass-solid: #FBF8F3;
+  --shadow-card: 0 2px 12px rgba(29, 26, 23, 0.04);
+  --shadow-frame: 0 28px 64px -18px rgba(29, 26, 23, 0.16);
+  --success-text: #15803D;
+  --success-soft: rgba(21, 128, 61, 0.10);
+  color-scheme: light;
+}
+
+:root[data-theme="lavender"] {
+  --page-bg: #FAF9FC;
+  --page-surface: #FFFFFF;
+  --page-surface-alt: #F2EFF8;
+  --ink-1: #1D1A24;
+  --ink-2: #524B61;
+  --ink-3: #635B73;
   --brand: #6D28D9;
   --brand-hover: #5B21B6;
   --brand-on: #FFFFFF;
   --brand-text: #5B21B6;
-  --brand-soft: rgba(109, 40, 217, 0.10);
-  --hairline: rgba(26, 16, 43, 0.11);
-  --hairline-subtle: rgba(26, 16, 43, 0.06);
-  --glass-bg: rgba(250, 248, 253, 0.72);
-  --glass-solid: #FAF8FD;
-  --glass-border: rgba(26, 16, 43, 0.10);
-  --shadow-card: 0 2px 12px rgba(26, 16, 43, 0.05);
-  --shadow-frame: 0 24px 64px -16px rgba(26, 16, 43, 0.16);
+  --brand-soft: rgba(109, 40, 217, 0.09);
+  --hairline: rgba(29, 26, 36, 0.10);
+  --hairline-subtle: rgba(29, 26, 36, 0.06);
+  --glass-bg: rgba(250, 249, 252, 0.80);
+  --glass-solid: #FAF9FC;
+  --shadow-card: 0 2px 12px rgba(29, 26, 36, 0.04);
+  --shadow-frame: 0 28px 64px -18px rgba(29, 26, 36, 0.15);
   --success-text: #15803D;
-  --success-soft: rgba(21, 128, 61, 0.12);
-  --warning-text: #B45309;
-  --warning-soft: rgba(180, 83, 9, 0.12);
+  --success-soft: rgba(21, 128, 61, 0.10);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page-bg: #0B0F15;
-    --page-surface: #121822;
-    --page-surface-alt: #17202D;
-    --page-elevated: #182230;
-    --ink-1: #F1F5F9;
-    --ink-2: #C0CCDC;
-    --ink-3: #9BA9BC;
-    --brand: #6D28D9;
-    --brand-hover: #7C3AED;
-    --brand-on: #FFFFFF;
-    --brand-text: #C4B5FD;
-    --brand-soft: rgba(196, 181, 253, 0.14);
-    --hairline: rgba(255, 255, 255, 0.12);
-    --hairline-subtle: rgba(255, 255, 255, 0.07);
-    --glass-bg: rgba(11, 15, 21, 0.74);
-    --glass-solid: #0B0F15;
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
-    --shadow-frame: 0 28px 72px -12px rgba(0, 0, 0, 0.65);
-    --success-text: #4ADE80;
-    --success-soft: rgba(74, 222, 128, 0.14);
-    --warning-text: #FBBF24;
-    --warning-soft: rgba(251, 191, 36, 0.14);
-  }
+:root[data-theme="ocean"] {
+  --page-bg: #F7FAFC;
+  --page-surface: #FFFFFF;
+  --page-surface-alt: #ECF2F8;
+  --ink-1: #0F1E2E;
+  --ink-2: #44586E;
+  --ink-3: #556A80;
+  --brand: #0071EC;
+  --brand-hover: #0060C7;
+  --brand-on: #FFFFFF;
+  --brand-text: #0062CE;
+  --brand-soft: rgba(0, 113, 236, 0.10);
+  --hairline: rgba(15, 30, 46, 0.10);
+  --hairline-subtle: rgba(15, 30, 46, 0.06);
+  --glass-bg: rgba(247, 250, 252, 0.80);
+  --glass-solid: #F7FAFC;
+  --shadow-card: 0 2px 12px rgba(15, 30, 46, 0.04);
+  --shadow-frame: 0 28px 64px -18px rgba(15, 30, 46, 0.16);
+  --success-text: #15803D;
+  --success-soft: rgba(21, 128, 61, 0.10);
+  color-scheme: light;
+}
+
+:root[data-theme="midnight"] {
+  --page-bg: #090D12;
+  --page-surface: #121821;
+  --page-surface-alt: #18212D;
+  --ink-1: #F5F5F7;
+  --ink-2: #A8B5C4;
+  --ink-3: #8E9CAD;
+  --brand: #0974DF;
+  --brand-hover: #1E88FF;
+  --brand-on: #FFFFFF;
+  --brand-text: #5AC8FA;
+  --brand-soft: rgba(56, 189, 248, 0.14);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-subtle: rgba(255, 255, 255, 0.07);
+  --glass-bg: rgba(9, 13, 18, 0.80);
+  --glass-solid: #090D12;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.30);
+  --shadow-frame: 0 32px 72px -14px rgba(0, 0, 0, 0.65);
+  --success-text: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  color-scheme: dark;
+}
+
+:root[data-theme="forest"] {
+  --page-bg: #080F0C;
+  --page-surface: #101C16;
+  --page-surface-alt: #16261E;
+  --ink-1: #F2F7F4;
+  --ink-2: #A3C2B2;
+  --ink-3: #88A898;
+  --brand: #047857;
+  --brand-hover: #065F46;
+  --brand-on: #FFFFFF;
+  --brand-text: #34D399;
+  --brand-soft: rgba(16, 185, 129, 0.14);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-subtle: rgba(255, 255, 255, 0.07);
+  --glass-bg: rgba(8, 15, 12, 0.80);
+  --glass-solid: #080F0C;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.30);
+  --shadow-frame: 0 32px 72px -14px rgba(0, 0, 0, 0.65);
+  --success-text: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  color-scheme: dark;
+}
+
+:root[data-theme="sunset"] {
+  --page-bg: #0F0A0C;
+  --page-surface: #1B1316;
+  --page-surface-alt: #251A1F;
+  --ink-1: #FAF3F5;
+  --ink-2: #CFAFB8;
+  --ink-3: #B4939D;
+  --brand: #C84B0F;
+  --brand-hover: #B2400A;
+  --brand-on: #FFFFFF;
+  --brand-text: #FB923C;
+  --brand-soft: rgba(249, 115, 22, 0.14);
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-subtle: rgba(255, 255, 255, 0.07);
+  --glass-bg: rgba(15, 10, 12, 0.80);
+  --glass-solid: #0F0A0C;
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.30);
+  --shadow-frame: 0 32px 72px -14px rgba(0, 0, 0, 0.65);
+  --success-text: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  color-scheme: dark;
 }
 
 html {
@@ -64,6 +175,8 @@ html {
   font-family: var(--font-sans);
   background-color: var(--page-bg);
   color: var(--ink-1);
+  transition: background-color 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+    color 0.35s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 body {
@@ -73,6 +186,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  transition: background-color 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+    color 0.35s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :focus-visible {
@@ -80,12 +195,11 @@ body {
   outline-offset: 2px;
 }
 
-/* Apple Two-Layer Liquid Glass (Functional Floating Layer ONLY) */
+/* Apple Two-Layer Liquid Glass (Functional Floating Chrome Only) */
 .liquid-glass {
   background-color: var(--glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
-  backdrop-filter: blur(24px) saturate(1.4);
-  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
@@ -93,14 +207,7 @@ body {
     background-color: var(--glass-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    border-color: var(--hairline);
   }
-}
-
-/* Motion discipline */
-.reveal-section {
-  transition: opacity 0.35s cubic-bezier(0.32, 0.72, 0, 1),
-    transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

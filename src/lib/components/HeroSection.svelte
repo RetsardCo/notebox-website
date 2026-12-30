@@ -1,79 +1,79 @@
 <script lang="ts">
-  import { ArrowDown, Download, ShieldCheck, HardDrive, Sparkles } from '@lucide/svelte';
-  import { RELEASE_INFO } from '$lib/data/notebox';
+  import { ChevronRight } from '@lucide/svelte';
+  import { PALETTES } from '$lib/data/notebox';
+  import { demoStore } from '$lib/stores/demoStore.svelte';
+
+  const activePalette = $derived(PALETTES.find((p) => p.id === demoStore.theme) ?? PALETTES[0]);
 </script>
 
-<section
-  id="top"
-  class="relative mx-auto max-w-6xl px-4 pt-28 pb-12 sm:px-6 sm:pt-34 sm:pb-16"
->
+<section id="top" class="mx-auto max-w-5xl px-4 pt-28 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
   <div class="mx-auto max-w-3xl text-center">
-    <!-- Zone 1: Identity & Platform Pill -->
-    <div
-      class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--page-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-2)] shadow-[var(--shadow-card)]"
-    >
-      <span class="font-semibold text-[var(--brand-text)]">{RELEASE_INFO.version}</span>
-      <span aria-hidden="true" class="text-[var(--ink-3)]">·</span>
-      <span>Windows 10 &amp; 11 (x64)</span>
-      <span aria-hidden="true" class="text-[var(--ink-3)]">·</span>
-      <span>MIT Open Source</span>
-    </div>
+    <p class="text-sm font-medium tracking-[-0.01em] text-[var(--ink-2)]">
+      Notebox 1.0 for Windows
+    </p>
 
-    <!-- Zone 2: Value Proposition -->
     <h1
-      class="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[var(--ink-1)]"
+      class="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] font-bold tracking-[-0.035em] text-[var(--ink-1)]"
     >
-      Focused local-first writing, crafted like a native workspace.
+      Your ideas. On your disk.
     </h1>
 
     <p
-      class="mx-auto mt-5 max-w-2xl text-[clamp(1rem,1.4vw,1.1875rem)] leading-[1.6] text-[var(--ink-2)]"
+      class="mx-auto mt-5 max-w-xl text-[18px] leading-[1.48] font-normal tracking-[-0.012em] text-[var(--ink-2)] sm:text-[21px]"
     >
-      Notebox stores plain <code class="rounded bg-[var(--page-surface-alt)] px-1.5 py-0.5 font-mono text-[0.9em] text-[var(--ink-1)]">.md</code> files
-      directly on your machine—paired with instant SQLite FTS5 search, a three-island TipTap 3 editor,
-      6 curated themes, and AES-256-GCM note encryption.
+      A local-first Markdown workspace with instant search, six adaptive themes, and AES-256-GCM privacy.
     </p>
 
-    <ul
-      class="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium text-[var(--ink-2)]"
-      aria-label="Core guarantees"
-    >
-      <li
-        class="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--page-surface)] px-3 py-1.5"
-      >
-        <HardDrive class="h-3.5 w-3.5 text-[var(--brand-text)]" aria-hidden="true" />
-        <span>Zero Cloud &amp; No Account</span>
-      </li>
-      <li
-        class="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--page-surface)] px-3 py-1.5"
-      >
-        <ShieldCheck class="h-3.5 w-3.5 text-[var(--brand-text)]" aria-hidden="true" />
-        <span>AES-256-GCM Locked Notes</span>
-      </li>
-      <li
-        class="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline)] bg-[var(--page-surface)] px-3 py-1.5"
-      >
-        <Sparkles class="h-3.5 w-3.5 text-[var(--brand-text)]" aria-hidden="true" />
-        <span>Installer &amp; Portable ZIP</span>
-      </li>
-    </ul>
-
-    <!-- Zone 3: Single Primary CTA + Secondary Explore Action -->
-    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
       <a
         href="#download"
-        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[var(--brand)] px-6 py-3 text-[15px] font-semibold text-[var(--brand-on)] shadow-[var(--shadow-card)] transition-colors hover:bg-[var(--brand-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] sm:w-auto"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--brand)] px-6 py-2.5 text-[15px] font-medium text-[var(--brand-on)] transition-colors hover:bg-[var(--brand-hover)]"
       >
-        <Download class="h-4.5 w-4.5" aria-hidden="true" />
-        <span>Download for Windows</span>
+        Download for Windows
       </a>
       <a
         href="#sandbox"
-        class="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--hairline)] bg-[var(--page-surface)] px-5 py-3 text-[15px] font-medium text-[var(--ink-1)] transition-colors hover:bg-[var(--page-surface-alt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] sm:w-auto"
+        class="inline-flex min-h-[44px] items-center gap-1 text-[15px] font-medium text-[var(--brand-text)] transition-opacity hover:opacity-80"
       >
-        <span>Try Interactive Sandbox</span>
-        <ArrowDown class="h-4 w-4 text-[var(--ink-2)]" aria-hidden="true" />
+        <span>Try the live workspace</span>
+        <ChevronRight class="h-4 w-4" aria-hidden="true" />
       </a>
+    </div>
+  </div>
+
+  <!-- Studio Product Stage synced to active Notebox theme -->
+  <div class="mt-12 sm:mt-14">
+    <div
+      class="overflow-hidden rounded-[22px] border border-[var(--hairline)] bg-[var(--page-surface)] shadow-[var(--shadow-frame)]"
+    >
+      <img
+        src={activePalette.screenshot}
+        alt="Notebox desktop workspace in {activePalette.name} theme"
+        width="1366"
+        height="768"
+        class="block h-auto w-full"
+      />
+    </div>
+
+    <!-- Minimal Finish Selector -->
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3" role="group" aria-label="Choose website and app theme">
+      {#each PALETTES as palette}
+        <button
+          type="button"
+          onclick={() => demoStore.setTheme(palette.id)}
+          aria-pressed={demoStore.theme === palette.id}
+          class="inline-flex min-h-[38px] items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-colors {demoStore.theme === palette.id
+            ? 'bg-[var(--page-surface-alt)] text-[var(--ink-1)] ring-1 ring-[var(--hairline)]'
+            : 'text-[var(--ink-2)] hover:text-[var(--ink-1)]'}"
+        >
+          <span
+            class="h-3 w-3 rounded-full border border-black/15"
+            style="background-color: {palette.accent};"
+            aria-hidden="true"
+          ></span>
+          <span>{palette.name}</span>
+        </button>
+      {/each}
     </div>
   </div>
 </section>

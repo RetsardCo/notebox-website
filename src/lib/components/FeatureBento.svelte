@@ -1,14 +1,5 @@
 <script lang="ts">
-  import {
-    Database,
-    FileDown,
-    Layers,
-    Maximize2,
-    Palette,
-    Shield,
-    SquareCheck,
-    X,
-  } from '@lucide/svelte';
+  import { X } from '@lucide/svelte';
 
   interface LightboxImage {
     src: string;
@@ -17,10 +8,6 @@
   }
 
   let activeLightbox = $state<LightboxImage | null>(null);
-
-  function openLightbox(img: LightboxImage) {
-    activeLightbox = img;
-  }
 
   function closeLightbox() {
     activeLightbox = null;
@@ -35,191 +22,115 @@
 
 <svelte:window onkeydown={handleWindowKeydown} />
 
-<section id="features" aria-labelledby="features-heading" class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+<section id="features" aria-labelledby="features-heading" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
   <div class="max-w-2xl">
-    <p class="font-mono text-xs font-semibold tracking-wider uppercase text-[var(--brand-text)]">
-      Engineered for Focus
-    </p>
-    <h2 id="features-heading" class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--ink-1)] sm:text-4xl">
-      Desktop speed meets calm, tactile craft
+    <h2 id="features-heading" class="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-1)] sm:text-4xl">
+      Built for focus. Quiet by design.
     </h2>
-    <p class="mt-3 text-base leading-relaxed text-[var(--ink-2)]">
-      Built on Tauri 2 and Rust instead of Electron bloat — keeping memory low, search instant, and your files strictly yours.
+    <p class="mt-3 text-[17px] leading-[1.5] text-[var(--ink-2)]">
+      Native Tauri 2 and Rust speed underneath a calm three-island workspace that stays out of your way.
     </p>
   </div>
 
   <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
-    <!-- Bento 1: Three-Island Workspace -->
-    <article
-      class="flex flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--page-surface)] p-6 shadow-[var(--shadow-card)] md:col-span-7"
-    >
+    <!-- Tile 1: Three-Island Workspace -->
+    <article class="flex flex-col justify-between overflow-hidden rounded-[24px] bg-[var(--page-surface-alt)] p-7 sm:p-9 md:col-span-7">
       <div>
-        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-text)]">
-          <Layers class="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h3 class="mt-4 text-xl font-bold tracking-tight text-[var(--ink-1)]">
-          Three-Island Workspace &amp; Session Restore
+        <h3 class="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-1)]">
+          Three-Island Workspace
         </h3>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
-          Collapsible and resizable Sidebar (<code class="font-mono text-xs">200–380px</code>), Note List (<code class="font-mono text-xs">240–480px</code>), and Editor (<code class="font-mono text-xs">&ge;360px</code>) framed by <code class="font-mono text-xs">10px</code> gutters, multi-tab cycling, and automatic session persistence.
+        <p class="mt-2 text-[15px] leading-[1.55] text-[var(--ink-2)]">
+          Resizable Sidebar, Note List, and Editor separated by clean 10px gutters, with multi-tab cycling and automatic session restore.
         </p>
       </div>
 
       <button
         type="button"
         onclick={() =>
-          openLightbox({
+          (activeLightbox = {
             src: '/images/screenshots/workspace-warm-paper.png',
-            title: 'Three-Island Workspace — Warm Paper',
-            caption: 'Actual Notebox v1.0.0 Windows desktop capture showing Sidebar, Note List, and TipTap 3 Editor.',
+            title: 'Three-Island Workspace',
+            caption: 'Notebox v1.0.0 desktop capture in Warm Paper.',
           })}
-        class="group relative mt-6 overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--page-surface-alt)] text-left"
+        class="mt-7 overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--page-surface)] text-left transition-transform duration-300 hover:scale-[1.01]"
+        aria-label="Enlarge Three-Island Workspace screenshot"
       >
         <img
           src="/images/screenshots/workspace-warm-paper.png"
-          alt="Notebox three-island desktop workspace in Warm Paper theme"
-          width="1280"
+          alt="Notebox three-island desktop workspace"
+          width="1200"
           height="800"
           loading="lazy"
-          class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+          class="block h-auto w-full"
         />
-        <span
-          class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white"
-        >
-          <Maximize2 class="h-3 w-3" aria-hidden="true" />
-          <span>Inspect screenshot</span>
-        </span>
       </button>
     </article>
 
-    <!-- Bento 2: TipTap 3 Rich Markdown + Find & Replace -->
-    <article
-      class="flex flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--page-surface)] p-6 shadow-[var(--shadow-card)] md:col-span-5"
-    >
+    <!-- Tile 2: Find & Replace + TipTap 3 -->
+    <article class="flex flex-col justify-between overflow-hidden rounded-[24px] bg-[var(--page-surface-alt)] p-7 sm:p-9 md:col-span-5">
       <div>
-        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-text)]">
-          <SquareCheck class="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h3 class="mt-4 text-xl font-bold tracking-tight text-[var(--ink-1)]">
-          TipTap 3 Markdown &amp; Find/Replace
+        <h3 class="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-1)]">
+          Rich Markdown, Find &amp; Export
         </h3>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
-          Interactive checklists, editable tables, syntax-ready code fences, word-wrap toggle, <code class="font-mono text-xs">10%–500%</code> zoom math, and <code class="font-mono text-xs">Ctrl+F / Ctrl+H</code> Find and Replace.
+        <p class="mt-2 text-[15px] leading-[1.55] text-[var(--ink-2)]">
+          Interactive checklists, tables, 10%–500% zoom, instant <code class="font-mono text-xs text-[var(--ink-1)]">Ctrl+F</code> Find and Replace, and export to Markdown, HTML, or PDF.
         </p>
       </div>
 
       <button
         type="button"
         onclick={() =>
-          openLightbox({
+          (activeLightbox = {
             src: '/images/screenshots/find-replace.png',
             title: 'In-Note Find & Replace',
-            caption: 'Find and Replace bar inside the Notebox editor with match highlighting and word-count status.',
+            caption: 'Find and Replace bar inside the Notebox editor.',
           })}
-        class="group relative mt-6 overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--page-surface-alt)] text-left"
+        class="mt-7 overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--page-surface)] text-left transition-transform duration-300 hover:scale-[1.01]"
+        aria-label="Enlarge Find and Replace screenshot"
       >
         <img
           src="/images/screenshots/find-replace.png"
-          alt="Notebox Find and Replace bar inside the editor"
-          width="1280"
+          alt="Notebox Find and Replace bar"
+          width="1200"
           height="800"
           loading="lazy"
-          class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+          class="block h-auto w-full"
         />
-        <span
-          class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white"
-        >
-          <Maximize2 class="h-3 w-3" aria-hidden="true" />
-          <span>Inspect</span>
-        </span>
       </button>
     </article>
 
-    <!-- Bento 3: SQLite FTS5 Search & Local Image Assets -->
+    <!-- Tile 3: Custom UI Colors -->
     <article
-      class="rounded-[20px] border border-[var(--hairline)] bg-[var(--page-surface)] p-6 shadow-[var(--shadow-card)] md:col-span-4"
+      class="flex flex-col justify-between gap-8 overflow-hidden rounded-[24px] bg-[var(--page-surface-alt)] p-7 sm:p-9 md:col-span-12 lg:flex-row lg:items-center"
     >
-      <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-text)]">
-        <Database class="h-5 w-5" aria-hidden="true" />
-      </div>
-      <h3 class="mt-4 text-lg font-bold tracking-tight text-[var(--ink-1)]">
-        SQLite FTS5 Search &amp; Assets
-      </h3>
-      <p class="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
-        Query thousands of notes in milliseconds via <code class="font-mono text-xs">.notebox/notebox.db</code>. Pasted and dropped images copy cleanly into <code class="font-mono text-xs">.assets/images/</code> beside your vault.
-      </p>
-    </article>
-
-    <!-- Bento 4: AES-256-GCM Encrypted Notes -->
-    <article
-      class="rounded-[20px] border border-[var(--hairline)] bg-[var(--page-surface)] p-6 shadow-[var(--shadow-card)] md:col-span-4"
-    >
-      <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-text)]">
-        <Shield class="h-5 w-5" aria-hidden="true" />
-      </div>
-      <h3 class="mt-4 text-lg font-bold tracking-tight text-[var(--ink-1)]">
-        AES-256-GCM Note Locking
-      </h3>
-      <p class="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
-        Lock sensitive notes with a passphrase encrypted via Rust <code class="font-mono text-xs">aes-gcm</code> and fresh 96-bit random nonces (<code class="font-mono text-xs">OsRng</code>), plus soft-delete Trash with Undo/Restore.
-      </p>
-    </article>
-
-    <!-- Bento 5: Export & Portable Mode -->
-    <article
-      class="rounded-[20px] border border-[var(--hairline)] bg-[var(--page-surface)] p-6 shadow-[var(--shadow-card)] md:col-span-4"
-    >
-      <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-text)]">
-        <FileDown class="h-5 w-5" aria-hidden="true" />
-      </div>
-      <h3 class="mt-4 text-lg font-bold tracking-tight text-[var(--ink-1)]">
-        Multi-Format Export &amp; Print
-      </h3>
-      <p class="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
-        Export any note to <code class="font-mono text-xs">.md</code>, <code class="font-mono text-xs">.txt</code>, self-contained <code class="font-mono text-xs">.html</code>, or Print/PDF via <code class="font-mono text-xs">Ctrl+P</code> with zero vendor lock-in.
-      </p>
-    </article>
-
-    <!-- Bento 6: Custom UI Colors + WCAG Contrast Engine -->
-    <article
-      class="flex flex-col justify-between gap-6 overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--page-surface)] p-6 shadow-[var(--shadow-card)] md:col-span-12 lg:flex-row lg:items-center"
-    >
-      <div class="lg:max-w-md">
-        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-text)]">
-          <Palette class="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h3 class="mt-4 text-xl font-bold tracking-tight text-[var(--ink-1)]">
-          Custom UI Colors with Live WCAG Contrast Checks
+      <div class="lg:max-w-sm">
+        <h3 class="text-xl font-semibold tracking-[-0.02em] text-[var(--ink-1)]">
+          Contrast-checked Custom Colors
         </h3>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
-          Pick Simple accent presets or dial in per-surface hex/RGB values in Advanced mode. Notebox validates contrast ratios in real time so custom palettes never sacrifice readability.
+        <p class="mt-2.5 text-[15px] leading-[1.55] text-[var(--ink-2)]">
+          Customize accents or individual UI surfaces while Notebox checks WCAG contrast ratios automatically so text stays legible.
         </p>
       </div>
 
       <button
         type="button"
         onclick={() =>
-          openLightbox({
+          (activeLightbox = {
             src: '/images/screenshots/custom-ui-colors.png',
-            title: 'Custom UI Colors Panel',
-            caption: 'Notebox Settings showing Simple and Advanced Custom UI Colors with live contrast validation.',
+            title: 'Custom UI Colors',
+            caption: 'Simple and Advanced color customization with live WCAG contrast validation.',
           })}
-        class="group relative flex-1 overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--page-surface-alt)] text-left"
+        class="flex-1 overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--page-surface)] text-left transition-transform duration-300 hover:scale-[1.01]"
+        aria-label="Enlarge Custom UI Colors screenshot"
       >
         <img
           src="/images/screenshots/custom-ui-colors.png"
           alt="Notebox Custom UI Colors settings panel"
-          width="1280"
-          height="760"
+          width="1200"
+          height="800"
           loading="lazy"
-          class="aspect-[16/9] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+          class="block h-auto w-full"
         />
-        <span
-          class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white"
-        >
-          <Maximize2 class="h-3 w-3" aria-hidden="true" />
-          <span>Inspect Custom UI Colors</span>
-        </span>
       </button>
     </article>
   </div>
@@ -233,23 +144,23 @@
     aria-label={activeLightbox.title}
   >
     <div
-      class="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-[var(--page-surface)] shadow-2xl"
+      class="relative w-full max-w-5xl overflow-hidden rounded-[22px] border border-white/15 bg-[var(--page-surface)] shadow-2xl"
     >
-      <div class="flex items-center justify-between border-b border-[var(--hairline)] px-5 py-3.5">
+      <div class="flex items-center justify-between border-b border-[var(--hairline-subtle)] px-6 py-4">
         <div>
-          <h3 class="text-sm font-bold text-[var(--ink-1)]">{activeLightbox.title}</h3>
+          <h3 class="text-sm font-semibold text-[var(--ink-1)]">{activeLightbox.title}</h3>
           <p class="text-xs text-[var(--ink-2)]">{activeLightbox.caption}</p>
         </div>
         <button
           type="button"
           onclick={closeLightbox}
           aria-label="Close screenshot preview"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--page-surface-alt)] text-[var(--ink-1)] hover:opacity-80"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--page-surface-alt)] text-[var(--ink-1)] hover:opacity-80"
         >
           <X class="h-4.5 w-4.5" aria-hidden="true" />
         </button>
       </div>
-      <div class="bg-black/20 p-3 sm:p-5">
+      <div class="bg-black/20 p-3 sm:p-6">
         <img
           src={activeLightbox.src}
           alt={activeLightbox.title}
