@@ -81,16 +81,16 @@
         type="button"
         onclick={() =>
           (activeLightbox = {
-            src: '/images/screenshots/find-replace.png',
-            title: 'In-Note Find & Replace',
-            caption: 'Find and Replace bar inside the Notebox editor.',
+            src: '/images/screenshots/rich-markdown-find-export.png',
+            title: 'Rich Markdown, Find & Export',
+            caption: 'Close-up of the editor with the Find & Replace bar and export options for Markdown, HTML, and PDF.',
           })}
         class="mt-7 overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--page-surface)] text-left transition-transform duration-300 hover:scale-[1.01]"
-        aria-label="Enlarge Find and Replace screenshot"
+        aria-label="Enlarge Rich Markdown, Find and Export image"
       >
         <img
-          src="/images/screenshots/find-replace.png"
-          alt="Notebox Find and Replace bar"
+          src="/images/screenshots/rich-markdown-find-export.png"
+          alt="Find and Replace bar above a rich Markdown checklist and table, with export options for Markdown, HTML, and PDF"
           width="1200"
           height="800"
           loading="lazy"
