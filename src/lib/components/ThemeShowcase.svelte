@@ -11,8 +11,8 @@
   }
 </script>
 
-<section aria-labelledby="themes-heading" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
-  <div id="themes" class="mx-auto max-w-2xl scroll-mt-6 text-center">
+<section id="themes" aria-labelledby="themes-heading" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+  <div class="mx-auto max-w-2xl text-center">
     <h2 id="themes-heading" class="text-3xl font-bold tracking-[-0.025em] text-[var(--ink-1)] sm:text-4xl">
       Six finishes. One adapts to the page.
     </h2>
